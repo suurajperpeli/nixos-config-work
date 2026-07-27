@@ -10,14 +10,17 @@
     alacritty
     auto-cpufreq
     btop
-    vscode
+    code-cursor
     git
     github-cli
     mattermost-desktop
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     obsidian
+    proton-pass
     slack
     tre-command
+    vscode
+    zoom-us
     zotero
     zoxide
     #wget
