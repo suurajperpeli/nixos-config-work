@@ -10,6 +10,7 @@
     ../modules/services.nix
     ../modules/programs.nix
     ../modules/packages.nix
+    ../modules/fonts.nix
   ];
 
   # Bootloader.

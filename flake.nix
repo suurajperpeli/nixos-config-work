@@ -10,6 +10,13 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgsStable";
     };
+
+    hermes-agent.url = "github:NousResearch/hermes-agent";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgsStable";
+    };
+
   };
 
   outputs =
@@ -19,6 +26,8 @@
       imports = [
         ./nixos.nix
         ./modules/zen-browser.nix
+	./modules/hermes-agent.nix
+# 	./modules/sops.nix
       ];
     };
 

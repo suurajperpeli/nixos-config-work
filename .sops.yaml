@@ -1,0 +1,5 @@
+creation_rules:
+  - path_regex: secrets/.*\.yaml$
+    key_groups:
+      - age:
+          - "age1rn43q0y87yvqp5wqy80pqctx55k995eyk5h0txm9qyaqmp9jx4dqwrg4u0"

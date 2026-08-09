@@ -7,37 +7,55 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    alacritty
-    auto-cpufreq
-    btop
+    # --- Development & Editors ---
     code-cursor
+    codex
     git
     github-cli
-    mattermost-desktop
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    obsidian
-    proton-pass
-    slack
-    tre-command
+    opencode
     vscode
-    zoom-us
-    zotero
+    tre-command
     zoxide
-    #wget
 
-    # niri dependencies
+    # --- Terminals ---
+    alacritty
+    kitty
+    warp-terminal
+
+    # --- Communication ---
+    mattermost-desktop
+    slack
+    zoom-us
+
+    # --- Productivity & Notes ---
+    obsidian
+    zotero
+
+    # --- Security / Password Manager ---
+    age
+    proton-pass
+    sops
+
+    # --- System Monitoring & Power ---
+    auto-cpufreq
+    btop
+
+    # --- WiFi / Networking ---
+    linux-wifi-hotspot
+
+    # --- Desktop Environment (niri) ---
     niri
-   	dms-shell
-   	fuzzel
-   	swaylock
-   	mako
-   	swayidle
-   	tuigreet
-   	quickshell
+    dms-shell
+    fuzzel
+    swaylock
+    mako
+    swayidle
+    tuigreet
+    quickshell
     hypridle
     hyprlock
 
-    # console
-   	kitty
+    #wget
   ];
 }

@@ -72,4 +72,11 @@
   services.openssh.enable = true;
 
   services.flatpak.enable = true;
+
+  services.hermes-agent = {
+    enable = true;
+    settings.model.default = "deepseek";
+    environmentFiles = [ config.sops.secrets."hermes-env".path ];
+    addToSystemPackages = true;
+  };
 }

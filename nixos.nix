@@ -12,7 +12,15 @@ in {
     modules = [
       ./system/configuration.nix
       inputs.self.nixosModules.zen-browser
+      inputs.sops-nix.nixosModules.sops
     ];
+
+    sops = {
+    defaultSopsFile = ./secrets/secrets.yaml;
+    defaultSopsFormat = "yaml";
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+    secrets."hermes-env" = {};
+  };
 
     specialArgs = {
       inherit username pkgsUnstable inputs;
