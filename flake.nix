@@ -26,7 +26,6 @@
       imports = [
         ./nixos.nix
         ./modules/zen-browser.nix
-	./modules/hermes-agent.nix
 # 	./modules/sops.nix
       ];
     };
