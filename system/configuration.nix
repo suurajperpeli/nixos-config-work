@@ -52,6 +52,12 @@
     LC_TIME = "de_AT.UTF-8";
   };
 
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    ELECTRON_OZONE_PLATFORM_HINT = "wayland";
+    XDG_SESSION_TYPE = "wayland";
+  };
+
 
   users.users."suuper-lit" = {
     isNormalUser = true;

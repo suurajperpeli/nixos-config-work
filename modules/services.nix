@@ -53,13 +53,34 @@
   	enable = true;
   	settings = {
   		default_session = {
-  			command = "${pkgs.tuigreet}/bin/tuigreet --asterisks --remember --remember-user-session --time --cmd niri";
+  			command = "${pkgs.tuigreet}/bin/tuigreet --asterisks --remember --time --cmd niri-session";
   			user = "greeter";
   		};
   	};
   };
 
   systemd.user.services.niri.enableDefaultPath = false;
+
+  # niri implements the org.gnome.Mutter.ScreenCast D-Bus interface itself,
+  # so xdg-desktop-portal-gnome handles screencasting even without gnome-shell.
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+      pkgs.xdg-desktop-portal-gnome
+    ];
+    config = {
+      common.default = [ "gtk" ];
+      niri = {
+        default = [ "gnome" "gtk" ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
+        # avoid xdg-desktop-portal-gnome's file chooser, which needs nautilus (not installed)
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      };
+    };
+  };
+
   security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.swaylock = {};
