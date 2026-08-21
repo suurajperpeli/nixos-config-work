@@ -8,6 +8,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     # --- Development & Editors ---
+    claude-code
     code-cursor
     codex
     git
@@ -17,16 +18,15 @@
     vscode
     tre-command
     zoxide
+    stow
 
     # --- Terminals ---
     alacritty
     kitty
-    warp-terminal
 
     # --- Communication ---
     mattermost-desktop
     slack
-    zoom-us
 
     # --- Productivity & Notes ---
     obsidian
@@ -49,7 +49,7 @@
     dms-shell
     fuzzel
     swaylock
-    mako
+    mako # dormant fallback notification daemon: only D-Bus-activates if dms-shell isn't running
     swayidle
     tuigreet
     quickshell
