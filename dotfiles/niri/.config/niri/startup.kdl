@@ -3,5 +3,8 @@ hotkey-overlay {
 }
 
 spawn-at-startup "dms" "run"
-spawn-at-startup "xwayland-satellite"
+// xwayland-satellite crashes (exit 101) on output/monitor topology changes,
+// e.g. undocking before suspend or redocking on resume. niri doesn't restart
+// crashed spawn-at-startup processes, so loop it to recover automatically.
+spawn-at-startup "sh" "-c" "while true; do xwayland-satellite; sleep 1; done"
 spawn-at-startup "hypridle"

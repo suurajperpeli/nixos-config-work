@@ -13,8 +13,11 @@ in {
       ./system/configuration.nix
       ./modules/sops.nix
       inputs.self.nixosModules.zen-browser
+      inputs.self.nixosModules.openwhispr
       inputs.hermes-agent.nixosModules.default
       inputs.sops-nix.nixosModules.sops
+      inputs.auto-cpufreq.nixosModules.default
+      inputs.nix-flatpak.nixosModules.nix-flatpak
     ];
 
     specialArgs = {

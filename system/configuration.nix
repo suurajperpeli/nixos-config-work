@@ -24,6 +24,29 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Hybrid Intel/NVIDIA graphics (laptop with Optimus-style dGPU).
+  # Offload mode keeps the NVIDIA GPU powered down until something asks for
+  # it (via `nvidia-offload <cmd>` or DRI_PRIME=1), since the Intel iGPU
+  # drives the display day-to-day and we want battery life by default.
+  hardware.graphics.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    powerManagement.finegrained = true;
+    open = true;
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    prime = {
+      offload = {
+        enable = true;
+        enableOffloadCmd = true;
+      };
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+  };
+
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -62,7 +85,7 @@
   users.users."suuper-lit" = {
     isNormalUser = true;
     description = "suuraj";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "ydotool" "input" ];
     packages = with pkgs; [
       thunderbird
     ];

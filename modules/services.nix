@@ -83,21 +83,73 @@
 
   security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
-  security.pam.services.swaylock = {};
   programs.waybar.enable = true;
   services.power-profiles-daemon.enable = false;
+
+  # Manage CPU governor/turbo automatically, saving power when off charger.
+  programs.auto-cpufreq = {
+    enable = true;
+    settings = {
+      charger = {
+        governor = "performance";
+        turbo = "auto";
+      };
+      battery = {
+        governor = "powersave";
+        turbo = "auto";
+      };
+    };
+  };
+
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
-  services.flatpak.enable = true;
+  services.flatpak = {
+  	enable = true;
+	packages = [
+		"sh.cider.Cider"
+	];
+	update.auto.enable = true;
+  };
+
+  # Provides the ydotool/ydotoold uinput-based input simulation used by apps
+  # (e.g. OpenWhispr) for auto-paste on Wayland, where tools like xdotool don't work.
+  programs.ydotool.enable = true;
 
   services.hermes-agent = {
     enable = true;
     settings.model.default = "deepseek";
     environmentFiles = [ config.sops.secrets."hermes-env".path ];
     addToSystemPackages = true;
+  };
+
+  # logind's own lid-switch handling is disabled here because its `Docked`
+  # property is unreliable: it flips to false for a few seconds whenever the
+  # external monitors drop into standby, even though they're still plugged
+  # in, which caused spurious suspends on lid-close while docked. Suspend
+  # decisions are instead made by clamshell-suspend-helper below, which
+  # checks actual DRM connector status with a debounce. niri still locks the
+  # session on lid-close on its own, independently of this.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "ignore";
+    HandleLidSwitchDocked = "ignore";
+    HandleLidSwitchExternalPower = "ignore";
+  };
+
+  systemd.services.clamshell-suspend-helper = {
+    description = "Suspend on lid-close only when no external monitor is connected";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.writeShellApplication {
+        name = "clamshell-suspend-helper";
+        runtimeInputs = with pkgs; [ systemd gnugrep coreutils ];
+        text = builtins.readFile ./scripts/clamshell-suspend-helper.sh;
+      }}/bin/clamshell-suspend-helper";
+      Restart = "always";
+      RestartSec = 5;
+    };
   };
 }

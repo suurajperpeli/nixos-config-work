@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nix flake check *)",
+      "Bash(systemctl --user status *)",
+      "Bash(journalctl --user *)",
+      "Bash(busctl --user status *)",
+      "Bash(systemctl --user show-environment *)",
+      "Bash(fc-match *)",
+      "Bash(nix eval *)"
+    ]
+  }
+}

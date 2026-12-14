@@ -2,7 +2,7 @@
   description = "Flake for LIT workstation";
 
   inputs = {
-    nixpkgsStable.url = "nixpkgs/nixos-26.05";
+    nixpkgsStable.url = "nixpkgs/nixos-26.11";
     nixpkgsUnstable.url = "nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
@@ -17,6 +17,13 @@
       inputs.nixpkgs.follows = "nixpkgsStable";
     };
 
+    auto-cpufreq = {
+      url = "github:AdnanHodzic/auto-cpufreq";
+      inputs.nixpkgs.follows = "nixpkgsStable";
+    };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
+
   };
 
   outputs =
@@ -26,6 +33,7 @@
       imports = [
         ./nixos.nix
         ./modules/zen-browser.nix
+        ./modules/openwhispr.nix
 # 	./modules/sops.nix
       ];
     };
